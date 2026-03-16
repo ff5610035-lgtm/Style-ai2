@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="StyleAI"/>
+<meta name="theme-color" content="#c084fc"/>
+<title>StyleAI — AI Fashion Stylist</title>
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlN0eWxlQUkgLSBBSSBGYXNoaW9uIFN0eWxpc3QiLAogICJzaG9ydF9uYW1lIjogIlN0eWxlQUkiLAogICJkZXNjcmlwdGlvbiI6ICJBSS1wb3dlcmVkIHBlcnNvbmFsIGZhc2hpb24gc3R5bGlzdCBmb3IgSW5kaWEiLAogICJzdGFydF91cmwiOiAiLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzA4MDgwZiIsCiAgInRoZW1lX2NvbG9yIjogIiNjMDg0ZmMiLAogICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgdmlld0JveD0nMCAwIDE5MiAxOTInJTNFJTNDZGVmcyUzRSUzQ2xpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCUnIHkxPScwJScgeDI9JzEwMCUnIHkyPScxMDAlJyUzRSUzQ3N0b3Agb2Zmc2V0PScwJScgc3R5bGU9J3N0b3AtY29sb3I6JTIzZTBiMGZmJyUyRiUzRSUzQ3N0b3Agb2Zmc2V0PScxMDAlJyBzdHlsZT0nc3RvcC1jb2xvcjolMjNjMDg0ZmMnJTJGJTNFJTNDJTJGbGluZWFyR3JhZGllbnQlM0UlM0MlMkZkZWZzJTNFJTNDcmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5MicgZmlsbD0ndXJsKCUyM2cpJyByeD0nNDgnJTJGJTNFJTNDdGV4dCB4PSc1MCUnIHk9JzUwJScgZm9udC1zaXplPSc5NicgdGV4dC1hbmNob3I9J21pZGRsZScgZHk9Jy4zZW0nJTNFJUYwJTlGJTkxJTk3JTNDJTJGdGV4dCUzRSUzQyUyRnN2ZyUzRSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyB2aWV3Qm94PScwIDAgNTEyIDUxMiclM0UlM0NkZWZzJTNFJTNDbGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJScgeTE9JzAlJyB4Mj0nMTAwJScgeTI9JzEwMCUnJTNFJTNDc3RvcCBvZmZzZXQ9JzAlJyBzdHlsZT0nc3RvcC1jb2xvcjolMjNlMGIwZmYnJTJGJTNFJTNDc3RvcCBvZmZzZXQ9JzEwMCUnIHN0eWxlPSdzdG9wLWNvbG9yOiUyM2MwODRmYyclMkYlM0UlM0MlMkZsaW5lYXJHcmFkaWVudCUzRSUzQyUyRmRlZnMlM0UlM0NyZWN0IHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyBmaWxsPSd1cmwoJTIzZyknIHJ4PScxMjgnJTJGJTNFJTNDdGV4dCB4PSc1MCUnIHk9JzUwJScgZm9udC1zaXplPScyNTYnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGR5PScuM2VtJyUzRSVGMCU5RiU5MSU5NyUzQyUyRnRleHQlM0UlM0MlMkZzdmclM0UiLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#08080f;--bg2:#0f0f1a;--card:rgba(255,255,255,0.04);
+  --text:#f0ecf8;--muted:#8080a8;--muted2:#a0a0c0;
+  --accent:#c084fc;--accent2:#e0b0ff;--gold:#f5c842;--green:#22c55e;--red:#ef4444;
+  --safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom);
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
+::-webkit-scrollbar{width:0;height:0;}
+
+/* APP HEADER */
+.app-header{position:fixed;top:0;left:0;right:0;height:calc(60px + var(--safe-top));background:rgba(8,8,15,0.95);backdrop-filter:blur(20px);border-bottom:0.5px solid rgba(255,255,255,0.08);z-index:100;padding-top:var(--safe-top);display:flex;align-items:center;justify-content:space-between;padding-left:16px;padding-right:16px;}
+.app-logo{display:flex;align-items:center;gap:10px;}
+.app-logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#e0b0ff,#c084fc);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.app-logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;}
+.header-btn{background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:10px;color:var(--muted2);font-size:15px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-family:inherit;}
+
+/* USAGE BAR */
+.usage-bar{position:fixed;top:calc(60px + var(--safe-top));left:0;right:0;background:rgba(8,8,15,0.95);backdrop-filter:blur(16px);border-bottom:0.5px solid rgba(255,255,255,0.07);padding:10px 16px;z-index:90;}
+.ub-inner{display:flex;align-items:center;gap:10px;}
+.ub-label{font-size:11.5px;color:var(--muted2);white-space:nowrap;}
+.ub-label em{color:var(--accent2);font-style:normal;font-weight:600;}
+.ub-track{flex:1;height:4px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden;}
+.ub-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),#f472b6);transition:width 0.4s ease;}
+.ub-fill.warn{background:linear-gradient(90deg,#f59e0b,#ef4444);}
+.ub-upgrade{padding:5px 12px;background:rgba(192,132,252,0.1);border:0.5px solid rgba(192,132,252,0.2);border-radius:16px;color:var(--accent2);font-size:10.5px;font-family:inherit;white-space:nowrap;}
+
+/* MAIN CONTENT */
+.app-main{position:fixed;top:calc(110px + var(--safe-top));left:0;right:0;bottom:calc(76px + var(--safe-bottom));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+.container{padding:16px;}
+
+/* FORM SECTION */
+.form-card{background:var(--card);border:0.5px solid rgba(255,255,255,0.08);border-radius:20px;padding:20px;margin-bottom:16px;}
+.form-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.form-group{margin-bottom:10px;}
+.form-group.full{grid-column:1/-1;}
+.label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;display:block;}
+.input,.select{width:100%;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px;font-size:14px;color:var(--text);font-family:inherit;outline:none;transition:all 0.2s;}
+.input:focus,.select:focus{border-color:var(--accent);background:rgba(192,132,252,0.05);}
+.input::placeholder{color:#4a4a6a;}
+.select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23a0a0c0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;}
+.select option{background:#10101c;color:var(--text);}
+
+/* GENERATE BUTTON */
+.gen-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--accent),#a855f7);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:600;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 24px rgba(192,132,252,0.3);transition:all 0.3s;}
+.gen-btn:active{transform:scale(0.97);}
+.gen-btn:disabled{opacity:0.4;box-shadow:none;}
+
+/* OUTPUT CARD */
+.output-card{background:var(--card);border:0.5px solid rgba(255,255,255,0.08);border-radius:20px;padding:20px;margin-bottom:16px;display:none;}
+.output-card.show{display:block;animation:slideUp 0.4s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.output-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.output-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--accent2);}
+.copy-btn{background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.08);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--muted2);font-family:inherit;display:flex;align-items:center;gap:6px;}
+.outfit-text{font-size:14px;line-height:1.8;color:var(--text);margin-bottom:16px;white-space:pre-wrap;}
+.shop-section{margin-top:16px;}
+.shop-title{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;}
+.shop-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.shop-btn{padding:8px 14px;border-radius:20px;font-size:12px;font-weight:500;font-family:inherit;border:0.5px solid;display:flex;align-items:center;gap:6px;text-decoration:none;}
+.shop-amazon{background:rgba(255,153,0,0.08);border-color:rgba(255,153,0,0.25);color:#ff9900;}
+.shop-flipkart{background:rgba(40,116,240,0.08);border-color:rgba(40,116,240,0.25);color:#2874f0;}
+.shop-google{background:rgba(66,133,244,0.08);border-color:rgba(66,133,244,0.25);color:#4285f4;}
+.share-btn{width:100%;padding:12px;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);border-radius:12px;color:var(--text);font-size:14px;font-weight:500;font-family:inherit;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:calc(76px + var(--safe-bottom));background:rgba(8,8,15,0.98);backdrop-filter:blur(24px);border-top:0.5px solid rgba(255,255,255,0.08);display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px;padding-bottom:var(--safe-bottom);z-index:100;}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:22px;padding:8px;border:none;background:none;}
+.nav-item.active{color:var(--accent2);}
+.nav-label{font-size:10px;font-weight:500;font-family:inherit;}
+
+/* OVERLAYS */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(14px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+.overlay.show{display:flex;}
+.modal{background:#0e0e1e;border:0.5px solid rgba(192,132,252,0.2);border-radius:24px;padding:32px;max-width:400px;width:100%;text-align:center;animation:slideUp 0.4s ease;max-height:90vh;overflow-y:auto;}
+.modal-icon{font-size:44px;margin-bottom:12px;}
+.modal-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:8px;}
+.modal-sub{font-size:13px;color:var(--muted2);line-height:1.7;margin-bottom:18px;}
+.modal-input{width:100%;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.12);border-radius:12px;padding:12px;font-size:14px;color:var(--text);font-family:inherit;outline:none;margin-bottom:10px;}
+.modal-input:focus{border-color:var(--accent);}
+.modal-input::placeholder{color:#3a3a5a;}
+.modal-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--accent),#a855f7);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;font-family:inherit;box-shadow:0 4px 20px rgba(192,132,252,0.25);}
+.modal-skip{margin-top:12px;font-size:12px;color:var(--muted);cursor:pointer;}
+.up-features{list-style:none;text-align:left;margin-bottom:18px;display:flex;flex-direction:column;gap:8px;}
+.up-features li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted2);}
+.up-features li::before{content:'✓';width:18px;height:18px;border-radius:50%;background:rgba(34,197,94,0.12);border:0.5px solid rgba(34,197,94,0.3);display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:var(--green);flex-shrink:0;}
+.up-price{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;margin-bottom:4px;}
+
+/* TOAST */
+#toast{position:fixed;bottom:calc(90px + var(--safe-bottom));left:50%;transform:translateX(-50%) translateY(80px);background:#1a1a2e;border:0.5px solid rgba(255,255,255,0.1);border-radius:24px;padding:12px 20px;font-size:13px;color:var(--text);z-index:300;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);white-space:nowrap;max-width:80vw;text-overflow:ellipsis;overflow:hidden;opacity:0;pointer-events:none;}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* LOADING */
+.loading{display:none;text-align:center;padding:20px;color:var(--muted2);font-size:13px;}
+.loading.show{display:block;}
+.spinner{width:28px;height:28px;border:3px solid rgba(192,132,252,0.2);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* INSTALL BANNER */
+.install-banner{position:fixed;bottom:calc(86px + var(--safe-bottom));left:16px;right:16px;background:linear-gradient(135deg,#c084fc,#a855f7);border-radius:16px;padding:14px 16px;display:none;align-items:center;gap:12px;z-index:150;box-shadow:0 8px 32px rgba(192,132,252,0.4);animation:slideUp 0.5s ease;}
+.install-banner.show{display:flex;}
+.ib-icon{font-size:28px;}
+.ib-text{flex:1;}
+.ib-title{font-size:14px;font-weight:700;margin-bottom:2px;}
+.ib-sub{font-size:11px;opacity:0.9;}
+.ib-btn{background:rgba(255,255,255,0.2);border:none;border-radius:10px;padding:8px 16px;color:#fff;font-size:13px;font-weight:600;font-family:inherit;}
+.ib-close{background:none;border:none;color:rgba(255,255,255,0.7);font-size:20px;padding:4px;}
+
+/* FIX DONE BUTTON */
+.bottom-nav{pointer-events:none;}
+.bottom-nav .nav-item{pointer-events:auto;}
+
+/* THEME TOGGLE */
+.theme-toggle{position:absolute;right:60px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:20px;padding:4px;display:flex;gap:2px;width:60px;height:32px;}
+.theme-btn{flex:1;border:none;background:none;color:var(--muted);font-size:14px;border-radius:16px;transition:all 0.2s;}
+.theme-btn.active{background:var(--accent);color:#fff;}
+
+/* IMAGE UPLOAD */
+.image-upload{margin-bottom:12px;}
+.image-preview{width:100%;height:160px;border-radius:12px;background:rgba(255,255,255,0.04);border:2px dashed rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--muted);font-size:13px;cursor:pointer;position:relative;overflow:hidden;}
+.image-preview:hover{border-color:var(--accent);}
+.image-preview img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;}
+.image-preview.has-image{border-style:solid;border-color:var(--accent);}
+.upload-icon{font-size:32px;}
+.upload-text{font-size:12px;}
+.remove-image{position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.8);border:none;color:#fff;width:28px;height:28px;border-radius:50%;font-size:16px;z-index:10;display:none;}
+.image-preview.has-image .remove-image{display:block;}
+#image-input{display:none;}
+
+/* HISTORY */
+.history-empty{text-align:center;padding:60px 20px;color:var(--muted);}
+.history-empty-icon{font-size:64px;margin-bottom:16px;opacity:0.3;}
+.history-empty-text{font-size:14px;}
+.history-card{background:var(--card);border:0.5px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;margin-bottom:12px;}
+.history-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.history-date{font-size:11px;color:var(--muted);}
+.history-actions{display:flex;gap:6px;}
+.history-btn{background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.08);border-radius:8px;padding:4px 10px;font-size:11px;color:var(--muted2);font-family:inherit;}
+.history-text{font-size:13px;line-height:1.6;color:var(--text);margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.history-text.expanded{display:block;-webkit-line-clamp:unset;}
+.history-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.history-tag{padding:4px 10px;background:rgba(192,132,252,0.1);border:0.5px solid rgba(192,132,252,0.2);border-radius:12px;font-size:10px;color:var(--accent2);}
+
+/* SETTINGS MENU */
+.settings-menu{background:var(--card);border:0.5px solid rgba(255,255,255,0.08);border-radius:16px;padding:0;margin-bottom:16px;overflow:hidden;}
+.settings-item{padding:16px;border-bottom:0.5px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.settings-item:last-child{border:none;}
+.settings-left{display:flex;align-items:center;gap:12px;}
+.settings-icon{font-size:20px;}
+.settings-info h3{font-size:14px;font-weight:600;margin-bottom:2px;}
+.settings-info p{font-size:11px;color:var(--muted);}
+.settings-arrow{color:var(--muted);font-size:14px;}
+
+/* LIGHT THEME */
+body.light{--bg:#f5f5f7;--bg2:#ffffff;--card:rgba(0,0,0,0.03);
+  --text:#1d1d1f;--muted:#6e6e73;--muted2:#86868b;
+  --accent:#c084fc;--accent2:#a855f7;}
+body.light .app-header,body.light .usage-bar,body.light .bottom-nav{background:rgba(255,255,255,0.95);}
+body.light .form-card,body.light .output-card,body.light .history-card,body.light .settings-menu{background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,0.08);}
+body.light .input,body.light .select{background:rgba(0,0,0,0.04);border-color:rgba(0,0,0,0.1);color:var(--text);}
+body.light .modal{background:#ffffff;border-color:rgba(192,132,252,0.3);}
+body.light #toast{background:#1d1d1f;color:#f5f5f7;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="app-logo">
+    <div class="app-logo-icon">👗</div>
+    <div class="app-logo-text">StyleAI</div>
+  </div>
+  <div class="theme-toggle">
+    <button class="theme-btn active" id="theme-dark" onclick="setTheme('dark')">🌙</button>
+    <button class="theme-btn" id="theme-light" onclick="setTheme('light')">☀️</button>
+  </div>
+  <button class="header-btn" id="install-btn" onclick="showInstallInstructions()" style="display:none;">📥</button>
+  <button class="header-btn" onclick="openSettings()">⚙️</button>
+</div>
+
+<!-- USAGE BAR -->
+<div class="usage-bar">
+  <div class="ub-inner">
+    <div class="ub-label">Today: <em id="usage-count">0/10</em> free</div>
+    <div class="ub-track"><div class="ub-fill" id="usage-fill" style="width:0%"></div></div>
+    <button class="ub-upgrade" id="upgrade-trigger" onclick="openUpgrade()">Pro</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="app-main">
+  <div class="container">
+    
+    <!-- FORM CARD -->
+    <div class="form-card" id="generate-section">
+      <div class="form-title">✨ Create Your Outfit</div>
+      
+      <div class="image-upload">
+        <label class="label">Upload Photo (Optional - for color matching)</label>
+        <div class="image-preview" id="image-preview" onclick="document.getElementById('image-input').click()">
+          <div class="upload-icon">📸</div>
+          <div class="upload-text">Tap to upload photo</div>
+          <button class="remove-image" onclick="removeImage(event)">×</button>
+        </div>
+        <input type="file" id="image-input" accept="image/*" onchange="handleImageUpload(event)"/>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label class="label">Gender</label>
+          <select class="select" id="gender">
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="unisex">Unisex</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label">Age Group</label>
+          <select class="select" id="age">
+            <option value="">Select</option>
+            <option value="18-25">18-25</option>
+            <option value="26-35">26-35</option>
+            <option value="36-45">36-45</option>
+            <option value="46+">46+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="label">Occasion</label>
+          <select class="select" id="occasion">
+            <option value="">Select</option>
+            <option value="casual">Casual</option>
+            <option value="formal">Formal</option>
+            <option value="party">Party</option>
+            <option value="wedding">Wedding</option>
+            <option value="gym">Gym</option>
+            <option value="date">Date Night</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label">Season</label>
+          <select class="select" id="season">
+            <option value="">Select</option>
+            <option value="summer">Summer</option>
+            <option value="winter">Winter</option>
+            <option value="monsoon">Monsoon</option>
+            <option value="all-season">All Season</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="label">Budget (Rs.)</label>
+          <input type="number" class="input" id="budget" placeholder="e.g. 5000"/>
+        </div>
+        <div class="form-group">
+          <label class="label">Body Type</label>
+          <select class="select" id="bodytype">
+            <option value="">Select</option>
+            <option value="slim">Slim</option>
+            <option value="athletic">Athletic</option>
+            <option value="average">Average</option>
+            <option value="curvy">Curvy</option>
+            <option value="plus-size">Plus Size</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group full">
+        <label class="label">Preferred Colors</label>
+        <input type="text" class="input" id="colors" placeholder="e.g. Black, White, Blue"/>
+      </div>
+
+      <div class="form-group full">
+        <label class="label">Style Preferences (Optional)</label>
+        <input type="text" class="input" id="style" placeholder="e.g. Minimalist, Boho, Streetwear"/>
+      </div>
+
+      <button class="gen-btn" id="generate-btn" onclick="generateOutfit()">
+        <span>✨</span> Generate Outfit
+      </button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div>Creating your perfect outfit...</div>
+    </div>
+
+    <!-- OUTPUT CARD -->
+    <div class="output-card" id="output-card">
+      <div class="output-header">
+        <div class="output-title">Your Outfit ✨</div>
+        <button class="copy-btn" onclick="copyOutfit()">📋 Copy</button>
+      </div>
+      <div class="outfit-text" id="outfit-text"></div>
+      <div class="shop-section" id="shop-section">
+        <div class="shop-title">Shop Now</div>
+        <div class="shop-btns" id="shop-btns"></div>
+      </div>
+      <button class="share-btn" onclick="shareOutfit()">🔗 Share this Outfit</button>
+    </div>
+
+    <!-- HISTORY SECTION -->
+    <div style="display:none;" id="history-section">
+      <div class="form-card">
+        <div class="form-title">📜 Your History</div>
+      </div>
+      <div id="history-list"></div>
+    </div>
+
+    <!-- SETTINGS SECTION -->
+    <div style="display:none;" id="settings-section">
+      <div class="form-card">
+        <div class="form-title">⚙️ Settings</div>
+      </div>
+      <div class="settings-menu">
+        <div class="settings-item" onclick="openUpgrade()">
+          <div class="settings-left">
+            <div class="settings-icon">👑</div>
+            <div class="settings-info">
+              <h3>Upgrade to Pro</h3>
+              <p>Unlimited generations & premium features</p>
+            </div>
+          </div>
+          <div class="settings-arrow">›</div>
+        </div>
+        <div class="settings-item" onclick="clearHistory()">
+          <div class="settings-left">
+            <div class="settings-icon">🗑️</div>
+            <div class="settings-info">
+              <h3>Clear History</h3>
+              <p>Delete all saved outfits</p>
+            </div>
+          </div>
+          <div class="settings-arrow">›</div>
+        </div>
+        <div class="settings-item" onclick="resetEmail()">
+          <div class="settings-left">
+            <div class="settings-icon">📧</div>
+            <div class="settings-info">
+              <h3>Reset Email</h3>
+              <p>Change your registered email</p>
+            </div>
+          </div>
+          <div class="settings-arrow">›</div>
+        </div>
+        <div class="settings-item" onclick="enableNotifications()">
+          <div class="settings-left">
+            <div class="settings-icon">🔔</div>
+            <div class="settings-info">
+              <h3>Notifications</h3>
+              <p id="notif-status">Not enabled</p>
+            </div>
+          </div>
+          <div class="settings-arrow">›</div>
+        </div>
+      </div>
+      <div style="text-align:center;padding:20px;color:var(--muted);font-size:12px;">
+        StyleAI v2.0 • Made with ❤️ in India
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-item active" id="nav-generate" onclick="switchTab('generate')">
+    <div>✨</div>
+    <div class="nav-label">Generate</div>
+  </button>
+  <button class="nav-item" id="nav-history" onclick="switchTab('history')">
+    <div>📜</div>
+    <div class="nav-label">History</div>
+  </button>
+  <button class="nav-item" id="nav-settings" onclick="switchTab('settings')">
+    <div>⚙️</div>
+    <div class="nav-label">Settings</div>
+  </button>
+</div>
+
+<!-- EMAIL MODAL -->
+<div class="overlay" id="email-overlay">
+  <div class="modal">
+    <div class="modal-icon">💌</div>
+    <h2 class="modal-title">Welcome to StyleAI!</h2>
+    <p class="modal-sub">Enter your email to get started with 10 free outfit generations</p>
+    <input type="email" class="modal-input" id="email-input" placeholder="your@email.com"/>
+    <button class="modal-btn" onclick="submitEmail()">Get Started</button>
+    <div class="modal-skip" onclick="skipEmail()">Skip for now</div>
+  </div>
+</div>
+
+<!-- UPGRADE MODAL -->
+<div class="overlay" id="upgrade-overlay">
+  <div class="modal">
+    <div class="modal-icon">👑</div>
+    <h2 class="modal-title">Upgrade to Pro</h2>
+    <p class="modal-sub">Unlock unlimited AI styling and premium features</p>
+    <ul class="up-features">
+      <li>Unlimited daily generations</li>
+      <li>Detailed personalized suggestions</li>
+      <li>Priority AI responses</li>
+      <li>Save & share outfits</li>
+    </ul>
+    <div class="up-price">₹199<span style="font-size:14px;color:var(--muted)">/month</span></div>
+    <button class="modal-btn" onclick="upgradeClick()">Upgrade Now</button>
+    <div class="modal-skip" onclick="closeUpgrade()">Maybe later</div>
+  </div>
+</div>
+
+<!-- PAYMENT PROOF MODAL -->
+<div class="overlay" id="payment-proof-overlay">
+  <div class="modal">
+    <div class="modal-icon">💳</div>
+    <h2 class="modal-title">Submit Payment Proof</h2>
+    <p class="modal-sub">We'll verify and activate Pro within 24 hours</p>
+    <input type="email" class="modal-input" id="proof-email" placeholder="Your email"/>
+    <input type="text" class="modal-input" id="proof-utr" placeholder="UPI Transaction ID (12 digits)" maxlength="12"/>
+    <input type="text" class="modal-input" id="proof-screenshot" placeholder="Screenshot URL (optional)"/>
+    <button class="modal-btn" onclick="submitPaymentProof()">Submit</button>
+    <div class="modal-skip" onclick="closePaymentProof()">Cancel</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">Done!</div>
+
+<script>
+// CONFIG
+const GROQ_KEY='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';
+const SHEET='https://script.google.com/macros/s/AKfycbzHxu2y5RdWbcrgXETrCU45SRfKB9ee2JudPNPh5MldpyamEbAvf0GUUshn7DiyLH79sg/exec';
+
+var uploadedImage=null;
+var extractedColors=[];
+
+// THEME
+function initTheme(){
+  var theme=localStorage.getItem('styleai_theme')||'dark';
+  if(theme==='light'){document.body.classList.add('light');document.getElementById('theme-light').classList.add('active');document.getElementById('theme-dark').classList.remove('active');}
+}
+function setTheme(theme){
+  localStorage.setItem('styleai_theme',theme);
+  if(theme==='light'){document.body.classList.add('light');document.getElementById('theme-light').classList.add('active');document.getElementById('theme-dark').classList.remove('active');}
+  else{document.body.classList.remove('light');document.getElementById('theme-dark').classList.add('active');document.getElementById('theme-light').classList.remove('active');}
+  showToast(theme==='light'?'☀️ Light theme':'🌙 Dark theme');
+}
+
+// IMAGE UPLOAD
+function handleImageUpload(e){
+  var file=e.target.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    uploadedImage=ev.target.result;
+    var preview=document.getElementById('image-preview');
+    preview.innerHTML='<img src="'+uploadedImage+'" alt="uploaded"/><button class="remove-image" onclick="removeImage(event)">×</button>';
+    preview.classList.add('has-image');
+    extractColors(uploadedImage);
+    showToast('📸 Image uploaded! Colors detected.');
+  };
+  reader.readAsDataURL(file);
+}
+function removeImage(e){
+  e.stopPropagation();
+  uploadedImage=null;
+  extractedColors=[];
+  var preview=document.getElementById('image-preview');
+  preview.innerHTML='<div class="upload-icon">📸</div><div class="upload-text">Tap to upload photo</div><button class="remove-image" onclick="removeImage(event)">×</button>';
+  preview.classList.remove('has-image');
+  document.getElementById('image-input').value='';
+  showToast('Image removed');
+}
+function extractColors(imageData){
+  var img=new Image();
+  img.onload=function(){
+    var canvas=document.createElement('canvas');
+    var ctx=canvas.getContext('2d');
+    canvas.width=100;canvas.height=100;
+    ctx.drawImage(img,0,0,100,100);
+    var imageData=ctx.getImageData(0,0,100,100);
+    var colors={};
+    for(var i=0;i<imageData.data.length;i+=16){
+      var r=imageData.data[i],g=imageData.data[i+1],b=imageData.data[i+2];
+      var hex='#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+      colors[hex]=(colors[hex]||0)+1;
+    }
+    var sorted=Object.keys(colors).sort(function(a,b){return colors[b]-colors[a];});
+    extractedColors=sorted.slice(0,5).map(function(hex){return hexToColorName(hex);});
+  };
+  img.src=imageData;
+}
+function hexToColorName(hex){
+  var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  if(r>200&&g>200&&b>200)return 'White';
+  if(r<50&&g<50&&b<50)return 'Black';
+  if(r>g&&r>b)return 'Red';
+  if(g>r&&g>b)return 'Green';
+  if(b>r&&b>g)return 'Blue';
+  if(r>150&&g>150)return 'Yellow';
+  if(r>150&&b>150)return 'Pink';
+  return 'Neutral';
+}
+
+// HISTORY
+function saveToHistory(outfit,params){
+  var history=JSON.parse(localStorage.getItem('styleai_history')||'[]');
+  history.unshift({id:Date.now(),text:outfit,params:params,date:new Date().toISOString()});
+  if(history.length>50)history=history.slice(0,50);
+  localStorage.setItem('styleai_history',JSON.stringify(history));
+}
+function loadHistory(){
+  var history=JSON.parse(localStorage.getItem('styleai_history')||'[]');
+  var list=document.getElementById('history-list');
+  if(history.length===0){
+    list.innerHTML='<div class="history-empty"><div class="history-empty-icon">📜</div><div class="history-empty-text">No saved outfits yet<br/>Generate your first outfit to see it here!</div></div>';
+    return;
+  }
+  list.innerHTML=history.map(function(item){
+    var date=new Date(item.date);
+    return '<div class="history-card"><div class="history-header"><div class="history-date">'+date.toLocaleDateString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</div><div class="history-actions"><button class="history-btn" onclick="viewHistory('+item.id+')">👁️ View</button><button class="history-btn" onclick="deleteHistory('+item.id+')">🗑️</button></div></div><div class="history-text" id="hist-'+item.id+'">'+item.text+'</div><div class="history-tags"><span class="history-tag">'+item.params.gender+'</span><span class="history-tag">'+item.params.occasion+'</span><span class="history-tag">'+item.params.season+'</span></div></div>';
+  }).join('');
+}
+function viewHistory(id){
+  var history=JSON.parse(localStorage.getItem('styleai_history')||'[]');
+  var item=history.find(function(h){return h.id===id;});
+  if(!item)return;
+  document.getElementById('outfit-text').textContent=item.text;
+  document.getElementById('output-card').classList.add('show');
+  displayOutfit(item.text,item.params);
+  switchTab('generate');
+  setTimeout(function(){document.querySelector('.app-main').scrollTo({top:document.getElementById('output-card').offsetTop-20,behavior:'smooth'});},300);
+}
+function deleteHistory(id){
+  if(!confirm('Delete this outfit?'))return;
+  var history=JSON.parse(localStorage.getItem('styleai_history')||'[]');
+  history=history.filter(function(h){return h.id!==id;});
+  localStorage.setItem('styleai_history',JSON.stringify(history));
+  loadHistory();
+  showToast('Outfit deleted');
+}
+function clearHistory(){
+  if(!confirm('Clear all history? This cannot be undone.'))return;
+  localStorage.removeItem('styleai_history');
+  loadHistory();
+  showToast('History cleared');
+}
+
+// TAB SWITCHING
+function switchTab(tab){
+  document.querySelectorAll('.nav-item').forEach(function(el){el.classList.remove('active');});
+  document.getElementById('nav-'+tab).classList.add('active');
+  document.getElementById('generate-section').style.display=tab==='generate'?'block':'none';
+  document.getElementById('loading').style.display='none';
+  document.getElementById('output-card').style.display=tab==='generate'&&document.getElementById('output-card').classList.contains('show')?'block':'none';
+  document.getElementById('history-section').style.display=tab==='history'?'block':'none';
+  document.getElementById('settings-section').style.display=tab==='settings'?'block':'none';
+  if(tab==='history')loadHistory();
+  document.querySelector('.app-main').scrollTo({top:0,behavior:'smooth'});
+}
+
+// NOTIFICATIONS
+function enableNotifications(){
+  if(!('Notification' in window)){showToast('Notifications not supported');return;}
+  if(Notification.permission==='granted'){showToast('Notifications already enabled!');return;}
+  Notification.requestPermission().then(function(permission){
+    if(permission==='granted'){
+      showToast('🔔 Notifications enabled!');
+      document.getElementById('notif-status').textContent='Enabled';
+      new Notification('StyleAI',{body:'You\'ll get notified when Pro is activated!',icon:'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'192\' height=\'192\' viewBox=\'0 0 192 192\'%3E%3Cdefs%3E%3ClinearGradient id=\'g\' x1=\'0%\' y1=\'0%\' x2=\'100%\' y2=\'100%\'%3E%3Cstop offset=\'0%\' style=\'stop-color:%23e0b0ff\'/%3E%3Cstop offset=\'100%\' style=\'stop-color:%23c084fc\'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=\'192\' height=\'192\' fill=\'url(%23g)\' rx=\'48\'/%3E%3Ctext x=\'50%\' y=\'50%\' font-size=\'96\' text-anchor=\'middle\' dy=\'.3em\'%3E👗%3C/text%3E%3C/svg%3E'});
+    }else{showToast('Notifications denied');}
+  });
+}
+function checkNotificationStatus(){
+  if('Notification' in window&&Notification.permission==='granted'){
+    document.getElementById('notif-status').textContent='Enabled';
+  }
+}
+
+// SETTINGS
+function openSettings(){switchTab('settings');}
+function resetEmail(){
+  if(!confirm('Reset email? You\'ll need to register again.'))return;
+  localStorage.removeItem('styleai_email');
+  localStorage.removeItem('styleai_email_done');
+  showToast('Email reset! Refresh to see signup modal.');
+}
+
+// USAGE
+function getUsage(){return parseInt(localStorage.getItem('styleai_usage')||'0');}
+function setUsage(n){localStorage.setItem('styleai_usage',n);updateBar();}
+function updateBar(){
+  var count=getUsage(),isPro=localStorage.getItem('styleai_pro')==='1';
+  document.getElementById('usage-count').textContent=isPro?'∞ Pro':count+'/10';
+  var fill=document.getElementById('usage-fill');
+  if(fill){
+    fill.style.width=(isPro?100:Math.min(count*10,100))+'%';
+    fill.className='ub-fill'+(count>=10?' warn':'');
+  }
+}
+function checkDayReset(){
+  var lastDate=localStorage.getItem('styleai_last_date'),today=new Date().toDateString();
+  if(lastDate!==today){setUsage(0);localStorage.setItem('styleai_last_date',today);}
+}
+
+// GENERATE OUTFIT
+async function generateOutfit(){
+  var gender=document.getElementById('gender').value;
+  var age=document.getElementById('age').value;
+  var occasion=document.getElementById('occasion').value;
+  var season=document.getElementById('season').value;
+  var budget=document.getElementById('budget').value;
+  var bodytype=document.getElementById('bodytype').value;
+  var colors=document.getElementById('colors').value;
+  var style=document.getElementById('style').value;
+
+  if(!gender||!age||!occasion||!season){showToast('Please fill all required fields');return;}
+  
+  var usage=getUsage(),isPro=localStorage.getItem('styleai_pro')==='1';
+  if(!isPro&&usage>=10){openUpgrade();return;}
+
+  var btn=document.getElementById('generate-btn');
+  btn.disabled=true;
+  btn.innerHTML='<span>⏳</span> Generating...';
+  
+  document.getElementById('loading').classList.add('show');
+  document.getElementById('output-card').classList.remove('show');
+
+  var colorPrompt=colors||'any';
+  if(extractedColors.length>0&&!colors){
+    colorPrompt=extractedColors.join(', ')+' (from uploaded image)';
+  }
+
+  var prompt=`You are an expert Indian fashion stylist. Create a complete outfit suggestion for:\n\nGender: ${gender}\nAge: ${age}\nOccasion: ${occasion}\nSeason: ${season}\nBudget: Rs.${budget||'flexible'}\nBody Type: ${bodytype||'any'}\nPreferred Colors: ${colorPrompt}\nStyle: ${style||'modern Indian'}\n\nProvide:\n1. Complete outfit description (top, bottom, footwear, accessories)\n2. Specific clothing items with Indian brand suggestions\n3. Styling tips\n4. Why this works for their body type and occasion\n\nBe specific, practical, and include popular Indian brands like H&M, Zara, FabIndia, Mango, etc. Keep it under 200 words.`;
+
+  try{
+    var res=await fetch('https://api.groq.com/openai/v1/chat/completions',{
+      method:'POST',
+      headers:{'Authorization':'Bearer '+GROQ_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'user',content:prompt}],temperature:0.9,max_tokens:500})
+    });
+    var data=await res.json();
+    var outfit=data.choices[0].message.content;
+    
+    var params={gender,occasion,season,budget,age,bodytype,colors:colorPrompt};
+    displayOutfit(outfit,params);
+    saveToHistory(outfit,params);
+    
+    if(!isPro)setUsage(usage+1);
+    
+    fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({type:'generation',email:localStorage.getItem('styleai_email')||'unknown',gender,occasion,time:new Date().toLocaleString()})
+    }).catch(function(){});
+    
+  }catch(e){
+    showToast('Error generating outfit. Please try again.');
+  }finally{
+    btn.disabled=false;
+    btn.innerHTML='<span>✨</span> Generate Outfit';
+    document.getElementById('loading').classList.remove('show');
+  }
+}
+
+function displayOutfit(text,params){
+  document.getElementById('outfit-text').textContent=text;
+  document.getElementById('output-card').classList.add('show');
+  
+  var items=['shirt','jeans','dress','shoes','jacket','accessories'];
+  var html='';
+  items.forEach(function(item){
+    var searchTerm=params.gender+' '+item+' '+params.occasion;
+    html+='<a href="https://www.amazon.in/s?k='+encodeURIComponent(searchTerm)+'" target="_blank" class="shop-btn shop-amazon">Amazon</a>';
+    html+='<a href="https://www.flipkart.com/search?q='+encodeURIComponent(searchTerm)+'" target="_blank" class="shop-btn shop-flipkart">Flipkart</a>';
+  });
+  document.getElementById('shop-btns').innerHTML=html;
+  
+  document.querySelector('.app-main').scrollTo({top:document.getElementById('output-card').offsetTop-20,behavior:'smooth'});
+}
+
+function copyOutfit(){
+  var text=document.getElementById('outfit-text').textContent;
+  navigator.clipboard.writeText(text).then(function(){showToast('Outfit copied to clipboard!');}).catch(function(){});
+}
+
+function shareOutfit(){
+  var text=document.getElementById('outfit-text').textContent;
+  var shareText='Check out my AI-generated outfit from StyleAI!\n\n'+text+'\n\nGet yours at: styleai.app';
+  if(navigator.share){
+    navigator.share({title:'My StyleAI Outfit',text:shareText}).catch(function(){});
+  }else{
+    navigator.clipboard.writeText(shareText).then(function(){showToast('Outfit link copied!');}).catch(function(){});
+  }
+}
+
+// EMAIL
+function initEmail(){
+  if(!localStorage.getItem('styleai_email_done'))document.getElementById('email-overlay').classList.add('show');
+}
+function submitEmail(){
+  var email=document.getElementById('email-input').value.trim().toLowerCase();
+  if(!email||!email.includes('@')){showToast('Enter a valid email');return;}
+  localStorage.setItem('styleai_email',email);
+  localStorage.setItem('styleai_email_done','1');
+  fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({type:'email_signup',email:email,time:new Date().toLocaleString()})
+  }).catch(function(){});
+  document.getElementById('email-overlay').classList.remove('show');
+  showToast('Welcome! You have 10 free generations');
+}
+function skipEmail(){
+  localStorage.setItem('styleai_email_done','1');
+  document.getElementById('email-overlay').classList.remove('show');
+}
+
+// UPGRADE
+function openUpgrade(){document.getElementById('upgrade-overlay').classList.add('show');}
+function closeUpgrade(){document.getElementById('upgrade-overlay').classList.remove('show');}
+function upgradeClick(){
+  window.location.href='upi://pay?pa=aliarsad@fam&pn=StyleAI%20Pro&am=199&cu=INR&tn=StyleAI%20Pro';
+  setTimeout(function(){
+    showToast('After payment, submit proof below');
+    setTimeout(function(){openPaymentProof();},1500);
+  },1000);
+  closeUpgrade();
+}
+function openPaymentProof(){
+  document.getElementById('payment-proof-overlay').classList.add('show');
+  var email=localStorage.getItem('styleai_email');
+  if(email)document.getElementById('proof-email').value=email;
+}
+function closePaymentProof(){document.getElementById('payment-proof-overlay').classList.remove('show');}
+function submitPaymentProof(){
+  var email=document.getElementById('proof-email').value.trim().toLowerCase();
+  var utr=document.getElementById('proof-utr').value.trim();
+  var screenshot=document.getElementById('proof-screenshot').value.trim();
+  if(!email||!email.includes('@')){showToast('Enter valid email');return;}
+  if(!utr||utr.length<10){showToast('Enter valid UTR');return;}
+  fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({type:'payment_proof',app:'styleai',email,utr,screenshot:screenshot||'Not provided',amount:199,timestamp:new Date().toISOString()})
+  }).catch(function(){});
+  closePaymentProof();
+  showToast('Payment submitted! We\'ll verify within 24hrs');
+}
+
+// INSTALL
+var deferredPrompt;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  deferredPrompt=e;
+  document.getElementById('install-btn').style.display='flex';
+});
+
+function showInstallInstructions(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(choice){
+      if(choice.outcome==='accepted'){
+        showToast('App installed! ✓');
+        document.getElementById('install-btn').style.display='none';
+      }
+      deferredPrompt=null;
+    });
+  }else{
+    alert('📱 How to Install StyleAI:\n\n1. Tap the menu button (⋮) at the top\n2. Select "Add to Home screen"\n3. Tap "Add"\n\nThe app icon will appear on your home screen!');
+  }
+}
+
+function closeInstallBanner(){
+  document.getElementById('install-banner').classList.remove('show');
+  localStorage.setItem('install_dismissed','1');
+}
+
+// Show install button if not already installed
+setTimeout(function(){
+  if(!window.matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('install_dismissed')){
+    document.getElementById('install-btn').style.display='flex';
+  }
+},1000);
+
+// TOAST
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2500);
+}
+
+// INIT
+window.addEventListener('DOMContentLoaded',function(){
+  checkDayReset();
+  updateBar();
+  initEmail();
+  initTheme();
+  checkNotificationStatus();
+  
+  // Register service worker
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('data:application/javascript;base64,'+btoa(`
+      self.addEventListener('install',e=>self.skipWaiting());
+      self.addEventListener('activate',e=>self.clients.claim());
+    `)).catch(()=>{});
+  }
+});
+</script>
+</body>
+</html>
